@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}ALA 3: MAC Authentication{% endblock %}
+
+{% block content %}
+<div class="dashboard-container page-container">
+    <div class="top-bar">
+        <a href="{{ url_for('index') }}" class="btn-back">← Dashboard</a>
+    </div>
+    <h2 class="page-title">ALA 3: MAC-Based Authentication</h2>
+    <p style="color: #ccc; margin-bottom: 2rem;">Simulate a Message Authentication Code (HMAC) mechanism. Sender
+        generates MAC, Receiver verifies it using a shared secret.</p>
+
+    <div class="form-grid">
+        <div class="form-card">
+            <h3>Sender: Generate MAC</h3>
+            <form action="{{ url_for('ala3') }}" method="POST">
+                <input type="hidden" name="action" value="generate">
+                <div class="form-group">
+                    <label>Shared Secret Key</label>
+                    <input type="text" name="secret_key" required placeholder="e.g. supersecretkey123">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" required placeholder="Enter message to authenticate..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Generate HMAC (SHA-256)</button>
+            </form>
+        </div>
+
+        <div class="form-card">
+            <h3>Receiver: Verify MAC</h3>
+            <form action="{{ url_for('ala3') }}" method="POST">
+                <input type="hidden" name="action" value="verify">
+                <div class="form-group">
+                    <label>Shared Secret Key</label>
+                    <input type="text" name="secret_key" required placeholder="Key must match sender's key">
+                </div>
+                <div class="form-group">
+                    <label>Received Message</label>
+                    <textarea name="message" required placeholder="Message received..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Received MAC to Verify</label>
+                    <input type="text" name="mac_to_verify" required placeholder="Paste MAC here...">
+                </div>
+                <button type="submit" class="btn-submit">Verify Authenticity</button>
+            </form>
+        </div>
+    </div>
+
+    {% if result %}
+    <div class="result-box {% if result.status == 'Success' %}success{% elif result.status %}failed{% endif %}">
+        {% if result.type == 'generate' %}
+        <h3>HMAC Generated Successfully!</h3>
+        <p><strong>Your Message Authentication Code (HMAC):</strong></p>
+        <pre>{{ result.mac }}</pre>
+        <p style="font-size: 0.85rem; color: #ccc;">Share this MAC, Message, and Secret Key with the verifier.</p>
+        {% elif result.type == 'verify' %}
+        <h3>Verification {{ result.status }}!</h3>
+        <p>{{ result.msg }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

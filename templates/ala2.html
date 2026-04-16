@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}ALA 2: SHA Avalanche Effect{% endblock %}
+
+{% block content %}
+<div class="dashboard-container page-container">
+    <div class="top-bar">
+        <a href="{{ url_for('index') }}" class="btn-back">← Dashboard</a>
+    </div>
+    <h2 class="page-title">ALA 2: SHA Integrity Analyzer</h2>
+    <p style="color: #ccc; margin-bottom: 2rem;">Compare different Secure Hash Algorithms to observe the Avalanche
+        Effect (a small change in input causes a massive change in output).</p>
+
+    <div class="form-card" style="margin-bottom: 2rem;">
+        <form action="{{ url_for('ala2') }}" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Message 1 (Original)</label>
+                    <textarea name="msg1" required
+                        placeholder="Enter the original text...">{{ result.msg1 if result else 'Hello World' }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Message 2 (Slightly modified)</label>
+                    <textarea name="msg2" required
+                        placeholder="Enter text with 1 char changed...">{{ result.msg2 if result else 'hello World' }}</textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Generate & Compare Hashes</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>Hash Comparisons (Avalanche Effect)</h3>
+
+        <div class="hash-comparison">
+            <div class="hash-col">
+                <h4>SHA-1</h4>
+                <p style="font-size: 0.8rem; color:#ccc;">Input 1:</p>
+                <pre>{{ result.hashes['SHA-1'][0] }}</pre>
+                <p style="font-size: 0.8rem; color:#ccc;">Input 2:</p>
+                <pre>{{ result.hashes['SHA-1'][1] }}</pre>
+            </div>
+            <div class="hash-col">
+                <h4>SHA-256</h4>
+                <p style="font-size: 0.8rem; color:#ccc;">Input 1:</p>
+                <pre>{{ result.hashes['SHA-256'][0] }}</pre>
+                <p style="font-size: 0.8rem; color:#ccc;">Input 2:</p>
+                <pre>{{ result.hashes['SHA-256'][1] }}</pre>
+            </div>
+        </div>
+
+        <div class="hash-comparison" style="margin-top:20px;">
+            <div class="hash-col" style="grid-column: 1 / -1;">
+                <h4>SHA-512</h4>
+                <p style="font-size: 0.8rem; color:#ccc;">Input 1:</p>
+                <pre>{{ result.hashes['SHA-512'][0] }}</pre>
+                <p style="font-size: 0.8rem; color:#ccc;">Input 2:</p>
+                <pre>{{ result.hashes['SHA-512'][1] }}</pre>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

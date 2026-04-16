@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}GMIT Digital Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="header">
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='img/logo2.jpg') }}" alt="University Logo">
+        </div>
+        <div class="univ-title">GYANMANJARI INNOVATIVE UNIVERSITY</div>
+    </div>
+
+    <div class="info-section">
+        <div class="row-item institute-row">
+            Gyanmanjari Institute of Technology
+        </div>
+        <div class="row-item dept-row">
+            Information Technology
+        </div>
+        <div class="row-item subject-row">
+            BETIT16326 - CRYPTOGRAPHY AND NETWORK SECURITY
+        </div>
+        <div class="row-item data-row">
+            <div class="info-label">EN.NO</div>
+            <div class="info-value">20230905090529</div>
+        </div>
+        <div class="row-item data-row">
+            <div class="info-label">Name</div>
+            <div class="info-value">Somani Tirth R.</div>
+        </div>
+    </div>
+
+    <div class="actions-row">
+        <a href="{{ url_for('ala1') }}" class="btn-ala">ALA:1</a>
+        <a href="{{ url_for('ala2') }}" class="btn-ala">ALA:2</a>
+        <a href="{{ url_for('ala3') }}" class="btn-ala">ALA:3</a>
+    </div>
+</div>
+{% endblock %}

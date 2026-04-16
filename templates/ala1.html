@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}ALA 1: Digital Signature{% endblock %}
+
+{% block content %}
+<div class="dashboard-container page-container">
+    <div class="top-bar">
+        <a href="{{ url_for('index') }}" class="btn-back">← Dashboard</a>
+    </div>
+    <h2 class="page-title">ALA 1: Digital Signature Verifier (RSA)</h2>
+    <p style="color: #ccc; margin-bottom: 2rem;">Implement a Digital Signature System using Python. Generate a key pair,
+        sign a message using the private key, and verify the signature using the public key.</p>
+
+    <div class="form-grid">
+        <div class="form-card">
+            <h3>Sign a Message</h3>
+            <form action="{{ url_for('ala1') }}" method="POST">
+                <input type="hidden" name="action" value="sign">
+                <div class="form-group">
+                    <label>Enter Message</label>
+                    <textarea name="message" required placeholder="Type your secret message here..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Sign Message (SHA-256)</button>
+            </form>
+        </div>
+
+        <div class="form-card">
+            <h3>Verify a Signature</h3>
+            <form action="{{ url_for('ala1') }}" method="POST">
+                <input type="hidden" name="action" value="verify">
+                <div class="form-group">
+                    <label>Original Message</label>
+                    <input type="text" name="message" required placeholder="Original message">
+                </div>
+                <div class="form-group">
+                    <label>Signature (Hex)</label>
+                    <textarea name="signature" required placeholder="Paste the hex signature here..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Verify Signature</button>
+            </form>
+        </div>
+    </div>
+
+    {% if result %}
+    <div class="result-box {% if result.status == 'Success' %}success{% elif result.status %}failed{% endif %}">
+        {% if result.type == 'sign' %}
+        <h3>Signature Generated Successfully!</h3>
+        <p><strong>Message:</strong> {{ result.message }}</p>
+        <p><strong>Your Digital Signature (Hex):</strong></p>
+        <pre>{{ result.signature }}</pre>
+        <p><strong>Public Key (PEM):</strong></p>
+        <pre>{{ result.public_key }}</pre>
+        {% elif result.type == 'verify' %}
+        <h3>Verification {{ result.status }}!</h3>
+        <p>{{ result.msg }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
